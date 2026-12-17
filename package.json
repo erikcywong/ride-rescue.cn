@@ -1,0 +1,44 @@
+{
+  "name": "miaodaoxiu-app",
+  "private": true,
+  "version": "1.1.0",
+  "type": "module",
+  "homepage": "https://www.rider-rescue.cn/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/erikcywong/rider-rescue.cn.git"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 4173",
+    "build": "tsc --noEmit -p tsconfig.json && vite build",
+    "build:site": "tsc --noEmit -p tsconfig.site.json && vite build --config vite.site.config.ts",
+    "build:all": "npm run build && npm run sync:native && npm run build:site",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "sync:native": "node scripts/sync-native.mjs",
+    "build:mobile-web": "npm run build && npm run sync:native",
+    "assets:generate": "python scripts/generate_app_assets.py && python scripts/apply_platform_assets.py",
+    "test:e2e": "node tests/e2e.mjs",
+    "test:site": "node tests/site.e2e.mjs",
+    "test:offline": "node tests/offline-check.mjs",
+    "verify:delivery": "python scripts/verify_delivery.py"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/ios": "^9.2.0",
+    "lucide-react": "^0.468.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.0",
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "playwright-core": "^1.49.1",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3",
+    "vite-plugin-singlefile": "^2.1.0"
+  }
+}

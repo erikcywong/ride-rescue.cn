@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "秒到修主入口模块：加载内置 Web 核心"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "秒到修 · 两轮电动车急救维修平台"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "秒到修"
+    }
+  ]
+}

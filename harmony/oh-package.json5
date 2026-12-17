@@ -1,0 +1,6 @@
+{
+  "modelVersion": "6.0.0",
+  "description": "秒到修 HarmonyOS NEXT 应用（ArkTS 原生壳 + 本地 ArkWeb 核心）",
+  "dependencies": {},
+  "devDependencies": {}
+}
