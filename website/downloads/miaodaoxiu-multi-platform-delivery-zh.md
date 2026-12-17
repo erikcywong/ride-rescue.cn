@@ -157,12 +157,14 @@ cd android
 
 - **正式站点网址**：<https://www.rider-rescue.cn/>；进入工作台：<https://www.rider-rescue.cn/#/app>。
 - **GitHub 仓库**：<https://github.com/erikcywong/rider-rescue.cn>（public）。`main` 分支保存全部源码、文档、三端工程和 `website/` 产物；`gh-pages` 分支根目录是用于发布的 `website/` 内容（含 `CNAME`、`.nojekyll`、`icons/`、`downloads/`）。
-- **GitHub Pages 默认地址**（自定义域名生效前/备用）：<https://erikcywong.github.io/rider-rescue.cn/>。Pages 使用 `gh-pages` 分支根目录、legacy 构建，无需 Actions / Node 服务端。
+- **GitHub Pages 已启用**：source = `gh-pages` `/`，legacy 构建，无需 Actions / Node 服务端。2026-12-17 查询：`status = built`，最新构建无 error，`cname = www.rider-rescue.cn`。由于自定义域名已绑定，默认地址 <https://erikcywong.github.io/rider-rescue.cn/> 会 301 重定向到 `http://www.rider-rescue.cn/`，在 DNS 生效前同样无法打开；不要把它当作当前可用入口。
 - **canonical / Open Graph / Twitter / sitemap / robots** 均已指向 `https://www.rider-rescue.cn/`；manifest 的 `start_url` 为 `./index.html#/app`。`public/CNAME` 内容为 `www.rider-rescue.cn`，`public/.nojekyll` 阻止 Jekyll 处理带下划线的静态资源。
-- **DNS 需要在域名服务商处配置**（截至 2026-12-17 本机 DNS 查询 `rider-rescue.cn` / `www.rider-rescue.cn` 均返回 NXDOMAIN，尚未生效）：
+- **已部署验证**：使用 GitHub Pages 边缘 IP 直连并带正确 Host，`http://www.rider-rescue.cn/` 返回 `HTTP 200 OK`、`Content-Length: 742290`（与 `website/index.html` 一致），响应头 `Server: GitHub.com`，说明发布分支内容正确；当前 `https_certificate = null`、`https_enforced = false`，尝试开启强制 HTTPS 返回 “The certificate does not exist yet”。
+- **DNS 需要在域名服务商处配置**（截至 2026-12-17 本机与 Google DoH 查询 `rider-rescue.cn` / `www.rider-rescue.cn` 均返回 NXDOMAIN / Status 3，尚未生效）：
   - 仅使用 www：添加 CNAME 记录，主机记录 `www` → `erikcywong.github.io`（推荐，也是本次 GitHub Pages `cname` 设置）。
   - 同时使用裸域：在 DNS 服务商处添加 apex（`@`）A 记录 → `185.199.108.153`、`185.199.109.153`、`185.199.110.153`、`185.199.111.153`（可选，用于让 `rider-rescue.cn` 跳转到 `www.rider-rescue.cn`）。例如此前 `riderbank.space` 即采用 www CNAME + apex 四条 A 的相同配置。
-  - 保存后等待 DNS 生效，在仓库 Settings → Pages → Custom domain 确认已通过验证，再勾选 Enforce HTTPS；证书可能需要一些时间签发。
+  - 如果域名尚未注册，需先在阿里云 / 腾讯云等注册商购买并完成实名认证；若已注册但未委派 DNS，请先在注册商处启用解析并添加上述记录。
+  - 保存后等待 DNS 生效，在仓库 Settings → Pages → Custom domain 确认已通过验证，再勾选 Enforce HTTPS；证书可能需要一些时间签发。配置生效后，GitHub Pages 默认地址也应恢复可访问并跳转到正式域名。
 
 ### 本地打开与部署
 

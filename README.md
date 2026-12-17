@@ -3,6 +3,8 @@
 > 两轮电动车急救维修平台。核心承诺：**先诊断，再报价；确认报价后才维修。**
 >
 > 独立站正式网址：**<https://www.rider-rescue.cn/>** · GitHub 源码：**<https://github.com/erikcywong/rider-rescue.cn>**
+>
+> 部署状态（2026-12-17）：`main` 与 `gh-pages` 已推送、GitHub Pages 已启用并构建成功；**域名 DNS 尚未解析（公共 DNS 返回 NXDOMAIN）**，需按下文配置 CNAME 后正式网址与 HTTPS 才会生效。
 
 ![秒到修桌面预览](screenshots/01-home-desktop.png)
 
