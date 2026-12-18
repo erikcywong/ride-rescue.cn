@@ -4,7 +4,7 @@
 >
 > 独立站正式网址：**<https://www.ride-rescue.cn/>** · GitHub 源码：**<https://github.com/erikcywong/ride-rescue.cn>**
 >
-> 部署状态（2026-12-18）：仓库已更名为 `ride-rescue.cn`，正式域名的 DNS 已生效；`www.ride-rescue.cn` 为 GitHub Pages 自定义域名，HTTPS 证书以仓库 Pages 设置的实际状态为准。
+> 部署状态（2026-12-18）：仓库已更名为 `ride-rescue.cn`；正式域名 DNS、GitHub Pages、HTTPS 证书与强制 HTTPS 均已生效，<https://www.ride-rescue.cn/> 可直接访问。
 
 ![秒到修桌面预览](screenshots/01-home-desktop.png)
 

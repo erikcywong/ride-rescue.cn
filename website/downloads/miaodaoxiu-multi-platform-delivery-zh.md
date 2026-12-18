@@ -158,13 +158,13 @@ cd android
 - **正式站点网址**：<https://www.ride-rescue.cn/>；进入工作台：<https://www.ride-rescue.cn/#/app>。根域 <https://ride-rescue.cn/> 指向同一 GitHub Pages 站点（由 GitHub 重定向到 www 主域名）。
 - **GitHub 仓库**：<https://github.com/erikcywong/ride-rescue.cn>（public）。`main` 分支保存全部源码、文档、三端工程和 `website/` 产物；`gh-pages` 分支根目录是用于发布的 `website/` 内容（含 `CNAME`、`.nojekyll`、`icons/`、`downloads/`）。
 - **GitHub 仓库更名**：2026-12-18 从 `rider-rescue.cn` 更名为 `ride-rescue.cn`；旧仓库 URL 由 GitHub 自动 301 重定向，本地 `origin` 已更新为新 URL。
-- **GitHub Pages 配置**：source = `gh-pages` `/`，legacy 构建，无需 Actions / Node 服务端；自定义域名 `cname = www.ride-rescue.cn`。默认地址 <https://erikcywong.github.io/ride-rescue.cn/> 会重定向到正式自定义域名，不单独作为发布入口。
+- **GitHub Pages 配置**：source = `gh-pages` `/`，legacy 构建，无需 Actions / Node 服务端；自定义域名 `cname = www.ride-rescue.cn`，最新构建 `status = built`、无 error。默认地址 <https://erikcywong.github.io/ride-rescue.cn/> 会重定向到正式自定义域名，不单独作为发布入口。
 - **canonical / Open Graph / Twitter / sitemap / robots** 均已指向 `https://www.ride-rescue.cn/`；manifest 的 `start_url` 为 `./index.html#/app`。`public/CNAME` 内容为 `www.ride-rescue.cn`，`public/.nojekyll` 阻止 Jekyll 处理带下划线的静态资源。
 - **DNS 已生效（2026-12-18 查询）**：
   - `www.ride-rescue.cn` → CNAME `erikcywong.github.io`（Google DoH Status 0）。
   - `ride-rescue.cn` → A `185.199.108.153`、`185.199.109.153`、`185.199.110.153`、`185.199.111.153`（Google DoH Status 0）。
   - 该配置与此前 `riderbank.space` 的 www 主域名 + apex 四条 A 记录模式一致。
-- **HTTPS**：GitHub Pages API 当前 `https_certificate.state = authorization_pending`，证书域名含 `www.ride-rescue.cn`、`ride-rescue.cn`；等待 GitHub 完成签发后在仓库 Settings → Pages 勾选 Enforce HTTPS（本交付会继续核查并在可开启时启用）。HTTPS 正式地址：<https://www.ride-rescue.cn/>。
+- **HTTPS 已生效**：2026-12-18 查询 GitHub Pages API：`https_certificate.state = approved`，证书域名含 `www.ride-rescue.cn`、`ride-rescue.cn`，`expires_at = 2027-03-18`；`https_enforced = true`。实测 `https://www.ride-rescue.cn/` 返回 `200 OK`、长度 742283（与最新 `website/index.html` 一致），canonical 为新域名、页面不含旧域名；`https://ride-rescue.cn/` 301 → `https://www.ride-rescue.cn/`；`http://` 访问也 301 到 HTTPS www。`#/app` 深链可从正式域名进入完整工作台。
 
 ### 本地打开与部署
 
