@@ -2,9 +2,9 @@
 
 > 两轮电动车急救维修平台。核心承诺：**先诊断，再报价；确认报价后才维修。**
 >
-> 独立站正式网址：**<https://www.rider-rescue.cn/>** · GitHub 源码：**<https://github.com/erikcywong/rider-rescue.cn>**
+> 独立站正式网址：**<https://www.ride-rescue.cn/>** · GitHub 源码：**<https://github.com/erikcywong/ride-rescue.cn>**
 >
-> 部署状态（2026-12-17）：`main` 与 `gh-pages` 已推送、GitHub Pages 已启用并构建成功；**域名 DNS 尚未解析（公共 DNS 返回 NXDOMAIN）**，需按下文配置 CNAME 后正式网址与 HTTPS 才会生效。
+> 部署状态（2026-12-18）：仓库已更名为 `ride-rescue.cn`，正式域名的 DNS 已生效；`www.ride-rescue.cn` 为 GitHub Pages 自定义域名，HTTPS 证书以仓库 Pages 设置的实际状态为准。
 
 ![秒到修桌面预览](screenshots/01-home-desktop.png)
 
@@ -19,7 +19,7 @@
 | **iOS** | `ios/App/App.xcodeproj`（Capacitor 9 / SwiftUI / iOS 16+） | 工程已生成，Web 核心、图标、Splash、Info.plist 已写入并静态校验；当前 Windows 无 Xcode，**未编译签名 ipa** |
 | **HarmonyOS NEXT** | `harmony/`（ArkTS Stage + ArkWeb 离线 rawfile） | DevEco 工程已生成并静态校验；当前无 DevEco/Hvigor，**未编译 hap** |
 | **Android** | `releases/miaodaoxiu-android-debug-v1.1.0.apk` | **已实际构建**，包名 `com.miaodaoxiu.app`、v1.1.0/versionCode 2、minSdk 26 / target 37；v2 调试签名已验证 |
-| **独立站** | `website/index.html` + `website/downloads/` | 官网 + 完整在线工作台已构建；canonical / CNAME / sitemap 指向 `www.rider-rescue.cn`；GitHub Pages 发布分支为 `gh-pages`，下载区提供 iOS/HarmonyOS 工程 zip、Android APK、离线单文件 |
+| **独立站** | `website/index.html` + `website/downloads/` | 官网 + 完整在线工作台已构建；canonical / CNAME / sitemap 指向 `www.ride-rescue.cn`；GitHub Pages 发布分支为 `gh-pages`，下载区提供 iOS/HarmonyOS 工程 zip、Android APK、离线单文件 |
 
 四端共用同一个 Web 业务核心与同一套六项交互。详细工程说明、构建命令和验证矩阵见 [多端交付与构建说明](docs/多端交付与构建说明.md)。
 

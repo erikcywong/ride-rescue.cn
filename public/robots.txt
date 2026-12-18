@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.rider-rescue.cn/sitemap.xml
+Sitemap: https://www.ride-rescue.cn/sitemap.xml

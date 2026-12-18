@@ -133,12 +133,12 @@ def main() -> int:
         with zipfile.ZipFile(downloads / name) as z:
             check(z.testzip() is None and must in z.namelist(), f"源码压缩包完整：{name}")
     check((ROOT / "website/icons/icon-512.png").exists() and (ROOT / "website/manifest.webmanifest").exists(), "独立站 PWA 资源存在")
-    check('rel="canonical" href="https://www.rider-rescue.cn/"' in html, "独立站 canonical 指向正式域名")
-    check('property="og:url" content="https://www.rider-rescue.cn/"' in html, "独立站 og:url 指向正式域名")
-    check((ROOT / "website/CNAME").read_text(encoding="utf-8").strip() == "www.rider-rescue.cn", "GitHub Pages CNAME 正确")
+    check('rel="canonical" href="https://www.ride-rescue.cn/"' in html, "独立站 canonical 指向正式域名")
+    check('property="og:url" content="https://www.ride-rescue.cn/"' in html, "独立站 og:url 指向正式域名")
+    check((ROOT / "website/CNAME").read_text(encoding="utf-8").strip() == "www.ride-rescue.cn", "GitHub Pages CNAME 正确")
     check((ROOT / "website/.nojekyll").exists(), "GitHub Pages .nojekyll 存在")
-    check("Sitemap: https://www.rider-rescue.cn/sitemap.xml" in (ROOT / "website/robots.txt").read_text(encoding="utf-8"), "robots.txt 指向正式域名 sitemap")
-    check('https://www.rider-rescue.cn/' in (ROOT / "website/sitemap.xml").read_text(encoding="utf-8"), "sitemap 含正式域名")
+    check("Sitemap: https://www.ride-rescue.cn/sitemap.xml" in (ROOT / "website/robots.txt").read_text(encoding="utf-8"), "robots.txt 指向正式域名 sitemap")
+    check('https://www.ride-rescue.cn/' in (ROOT / "website/sitemap.xml").read_text(encoding="utf-8"), "sitemap 含正式域名")
     check((ROOT / "tests/site.e2e.mjs").exists() and (ROOT / "tests/e2e.mjs").exists(), "E2E 测试文件存在")
 
     print()

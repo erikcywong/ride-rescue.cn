@@ -730,11 +730,11 @@ function SiteFooter({ onEnter }: { onEnter: () => void }) {
       <div className="site-container footer-bottom">
         <span>
           © 2026 秒到修 · 可交互产品原型 ·{' '}
-          <a href="https://www.rider-rescue.cn/">www.rider-rescue.cn</a>
+          <a href="https://www.ride-rescue.cn/">www.ride-rescue.cn</a>
         </span>
         <span>
           AI 预诊 / 支付 / 地图 / 消息为演示；iOS、HarmonyOS 工程及 Android 调试包见下载区 ·{' '}
-          <a href="https://github.com/erikcywong/rider-rescue.cn" target="_blank" rel="noreferrer">
+          <a href="https://github.com/erikcywong/ride-rescue.cn" target="_blank" rel="noreferrer">
             GitHub 源码
           </a>
         </span>
