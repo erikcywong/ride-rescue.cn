@@ -116,6 +116,13 @@ def main() -> int:
     html = site.read_text(encoding="utf-8")
     check("<title>秒到修" in html and "完整工作台" in html, "独立站单文件含官网与工作台")
     check("https://weixin.qq.com/sph/AXpTxQX0rh" in html and "我叫-西瓜同学" in html, "独立站六项交互含视频来源与作者署名")
+    check(
+        "https://weixin.qq.com/sph/AGqweMwnB3" in html
+        and "https://weixin.qq.com/sph/ABcx0EQkK4" in html
+        and "叨叨AI是我" in html
+        and "Dashboard 实验室" in html,
+        "独立站 Dashboard Lab 含两条新视频来源与作者署名",
+    )
     check("--brand: #1d9bf0" in (ROOT / "src/styles.css").read_text(encoding="utf-8"), "共享核心主品牌色为 X 风电光蓝 #1d9bf0")
     manifest = json.loads((ROOT / "public/manifest.webmanifest").read_text(encoding="utf-8"))
     check(manifest["theme_color"] == "#0F1419" and manifest["background_color"] == "#F7F9FB", "PWA 主题色/背景色为蓝色主题冷白与墨黑")

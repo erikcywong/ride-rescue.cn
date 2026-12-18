@@ -14,6 +14,8 @@
 
 **2026-12-18 视觉更新 · X 风电光蓝**：品牌从深松绿 / 荧光青柠切换为 **墨黑 + 电光蓝 `#1D9BF0`**；背景改为冷白 `#F7F9FB` 与纯白卡片，深色面板改为近黑蓝渐变，保留足够的留白与细边线，整体更接近 x.com 的黑白蓝克制格调。App 图标、启动图、Android / iOS / HarmonyOS 资源、PWA 与独立站已同步换肤。六项交互亮点索引和官网「六项交互」区新增**视频号原视频来源卡**，可点击打开原视频。
 
+**2026-12-18 Dashboard 实验室**：独立站新增 `#dashboard-lab`，引用第二、第三支视频号的公开预览思路——叨叨AI是我《提升AI审美！6种Dashboard排版》（[原视频](https://weixin.qq.com/sph/AGqweMwnB3)）与《提升AI审美！4种Dashboard高级交互动效》（[原视频](https://weixin.qq.com/sph/ABcx0EQkK4)）。用 HTML/CSS 实现 **6 种 Dashboard 排版**（深色三列、彩色雾面玻璃、大图主视觉、创意数据布局 + 两种原创延展），并用真实 React 状态演示 **多组件数据联动、卡片状态切换、悬浮导航交互、跨区域状态同步**。全部为演示数据，未使用视频截图；详见 [Dashboard 实验室落地说明](docs/Dashboard实验室落地说明.md)。
+
 ## 多端版本已经做到哪一步
 
 | 端 | 产物 | 状态 |
@@ -111,7 +113,7 @@ npm run test:e2e
 
 本次已执行 `tests/e2e.mjs`：**14/14 步通过，0 个浏览器 console/page error**。除原有主流程外，新增验证六项交互索引、叠卡展开、吸附卡描线、勾选联动、惯性滚轮写入订单 ETA、正常动效下 `circle-reveal` 转场与 `loading → success` 反馈状态机。截图位于 [screenshots](screenshots/)，覆盖桌面/手机、车主/师傅以及六个交互的关键瞬间。
 
-多端完成后已对同一核心再次回归，仍为 **14/14**。独立站使用独立验收脚本：先在仓库根目录启动 `python -m http.server 4174 --bind 127.0.0.1 --directory website`，另开终端执行 `npm run test:site`：**5/5 通过，0 个浏览器错误**（桌面官网、真实下载、站内完整车主流程、师傅直达/深链、手机视口）。`npm run test:offline` 验证单文件 `file://` 离线打开，外部请求 0；`npm run verify:delivery` 校验各端配置、共享核心哈希、APK 与下载包完整性，全部通过。
+多端完成后已对同一核心再次回归，仍为 **14/14**。独立站使用独立验收脚本：先在仓库根目录启动 `python -m http.server 4174 --bind 127.0.0.1 --directory website`，另开终端执行 `npm run test:site`：**6/6 通过，0 个浏览器错误**（桌面官网、真实下载、站内完整车主流程、师傅直达/深链、Dashboard 实验室、手机视口）。`npm run test:offline` 验证单文件 `file://` 离线打开，外部请求 0；`npm run verify:delivery` 校验各端配置、共享核心哈希、APK 与下载包完整性，全部通过。
 
 ## 技术结构
 
@@ -134,7 +136,7 @@ releases/            Android 调试 APK
 public/              PWA manifest、icons、splash
 scripts/             资产生成、各端资源落地、Web 核心同步脚本
 docs/                商业诊断、产品设计、六项交互、多端交付与构建说明
-tests/e2e.mjs        14 步共享核心 E2E；site.e2e.mjs 为独立站 5 步验收
+tests/e2e.mjs        14 步共享核心 E2E；site.e2e.mjs 为独立站 6 步验收
 tests/offline-check.mjs 离线单文件 file:// 检查
 screenshots/         实际浏览器截图
 ```
@@ -150,8 +152,9 @@ screenshots/         实际浏览器截图
 
 - `秒到修-可交互原型.html`：可直接打开的完整原型（离线单文件，v1.1）
 - `releases/miaodaoxiu-android-debug-v1.1.0.apk`：已构建并验证签名的 Android 调试安装包（6.2 MB 左右，电光蓝图标与新主题；仅测试）
-- `website/index.html`：独立站（官网 + 在线进入完整工作台，hash `#/app`）
+- `website/index.html`：独立站（官网 + 在线进入完整工作台，hash `#/app`；含 Dashboard 实验室）
 - [多端交付与构建说明](docs/多端交付与构建说明.md)：iOS / HarmonyOS / Android / 独立站的架构、步骤、验证与待办
+- [Dashboard 实验室落地说明](docs/Dashboard实验室落地说明.md)：两期新视频的公开来源、6 种 Dashboard 排版、4 个高级交互与测试
 - [六大交互落地说明](docs/六大交互落地说明.md)：视频来源、六项交互的设计/实现/体验位置与验证
 - [商业模式与盈利模式诊断](docs/商业模式与盈利模式诊断.md)：调整清单、单均模型、路线图、指标、合规与待拍板口径
 - [产品设计与原型说明](docs/产品设计与原型说明.md)：信息架构、页面清单、交互细节与演示口径

@@ -10,7 +10,7 @@
 | **iOS** | `ios/App/App.xcodeproj`；`assets/ios/`；PWA 图标/清单 | Capacitor 9.2.0（SwiftUI + SPM / WKWebView），iOS 16+，包名 `com.miaodaoxiu.app`，iPhone 竖屏 | **Xcode 工程已生成、Web 核心/图标/启动图已写入、配置已静态校验；当前 Windows 没有 Xcode，尚未编译签名 ipa** |
 | **HarmonyOS NEXT** | `harmony/`；`harmony/entry/src/main/resources/rawfile/` | ArkTS Stage 模型 + EntryAbility + 内置 `Web`（ArkWeb）加载离线 rawfile；bundleName `com.miaodaoxiu.app`，versionName 1.1.0 | **DevEco 工程已生成、离线核心与图标已写入、配置已静态校验；当前环境没有 DevEco/Hvigor，尚未编译 hap** |
 | **Android** | `android/`；`releases/miaodaoxiu-android-debug-v1.1.0.apk` | Capacitor 9.2.0 + Gradle 9.8.2 / AGP 9.4.1；applicationId `com.miaodaoxiu.app`；versionCode 2 / versionName 1.1.0；minSdk 26 / targetSdk 37 | **已实际构建调试 APK（6,203,776 字节，2026-12-18 蓝色主题重建），v2 调试签名验证通过，包信息经 aapt2 校验** |
-| **独立站** | `website/index.html` + `website/icons/` + `website/downloads/`；源码 `site/` | React 19 + Vite 6 单文件；官网 + 完整在线工作台；hash `#/app`；响应式；PWA manifest | **已构建并通过桌面/手机浏览器验证；专项 E2E 5/5 通过，0 个浏览器错误** |
+| **独立站** | `website/index.html` + `website/icons/` + `website/downloads/`；源码 `site/` | React 19 + Vite 6 单文件；官网 + 完整在线工作台 + Dashboard 实验室；hash `#/app`；响应式；PWA manifest | **已构建并通过桌面/手机浏览器验证；专项 E2E 6/6 通过，0 个浏览器错误** |
 | 共享 Web 核心 | `dist/index.html`、`秒到修-可交互原型.html` | React 19 + TypeScript + Vite 6 + `vite-plugin-singlefile` | **14/14 步 Playwright E2E 通过，0 个浏览器错误；离线 file:// 验证 0 外部请求** |
 
 > 说明：iOS / HarmonyOS 的“完整工程源码”不等于“已上架应用”。在当前环境能如实完成的是工程生成、共享核心打包、品牌资源、静态校验，以及 Android 的实际 APK 构建。要得到 TestFlight / App Store 的 ipa、华为应用市场的 hap，需要对应 macOS/Xcode 与 DevEco Studio 以及开发者账号签名。
@@ -139,9 +139,9 @@ cd android
 
 ### 结构
 
-- 源码：`site/index.html`、`site/main.tsx`、`site/site.css`、`site/vite-env.d.ts`；构建配置 `vite.site.config.ts`。
-- 产物：`website/index.html`（单文件，约 752 KB / 752,279 字节，含 JS/CSS/内联截图）、`website/icons/`、`website/manifest.webmanifest`、`website/downloads/`、`CNAME`、`robots.txt`、`sitemap.xml`。
-- 官网区块：Header/导航、Hero、6 个产品能力、车主/师傅角色卡、六项交互、商业/定价模型、四端下载、FAQ、Footer。
+- 源码：`site/index.html`、`site/main.tsx`、`site/site.css`、`site/blueprint-lab.tsx`、`site/vite-env.d.ts`；构建配置 `vite.site.config.ts`。
+- 产物：`website/index.html`（单文件，约 800 KB / 799,793 字节，含 JS/CSS/内联截图）、`website/icons/`、`website/manifest.webmanifest`、`website/downloads/`、`CNAME`、`robots.txt`、`sitemap.xml`。
+- 官网区块：Header/导航、Hero、6 个产品能力、车主/师傅角色卡、六项交互、**Dashboard 实验室（两期新视频参考：6 种 Dashboard 排版 + 4 个高级交互）**、商业/定价模型、四端下载、FAQ、Footer。
 - 完整工作台：点击任一「在线体验 / 进入完整工作台 / 以车主身份体验 / 以师傅身份体验」进入 `#/app`；`App` 使用 `variant="web"` 渲染——不显示原型手机框和展示侧栏，而是有工作台顶栏（返回官网、车主/师傅切换、六项交互亮点）、完整功能页与底部导航，宽屏内容自适应居中，≤900px 转为移动布局。
 - 工作台共享全部 App 功能：车主端 AI 预诊、手动选故障、下单/预约滚轮、订单追踪、确认报价、只检测、验收支付、评价、电子质保、订单列表、到店目录、个人中心、规则/隐私弹层；师傅端工作台、作业全流程、收入规则；六项交互全部可用。
 - 下载区链接（均位于 `website/downloads/`）：
@@ -164,7 +164,7 @@ cd android
   - `www.ride-rescue.cn` → CNAME `erikcywong.github.io`（Google DoH Status 0）。
   - `ride-rescue.cn` → A `185.199.108.153`、`185.199.109.153`、`185.199.110.153`、`185.199.111.153`（Google DoH Status 0）。
   - 该配置与此前 `riderbank.space` 的 www 主域名 + apex 四条 A 记录模式一致。
-- **HTTPS 已生效**：2026-12-18 查询 GitHub Pages API：`https_certificate.state = approved`，证书域名含 `www.ride-rescue.cn`、`ride-rescue.cn`，`expires_at = 2027-03-18`；`https_enforced = true`。正式域名可打开官网并进入 `#/app` 完整工作台；`https://ride-rescue.cn/` 301 → `https://www.ride-rescue.cn/`；`http://` 访问也 301 到 HTTPS www。2026-12-18 蓝色主题改版已同步重建并再次推送 deployment。
+- **HTTPS 已生效**：2026-12-18 查询 GitHub Pages API：`https_certificate.state = approved`，证书域名含 `www.ride-rescue.cn`、`ride-rescue.cn`，`expires_at = 2027-03-18`；`https_enforced = true`。正式域名可打开官网并进入 `#/app` 完整工作台；`https://ride-rescue.cn/` 301 → `https://www.ride-rescue.cn/`；`http://` 访问也 301 到 HTTPS www。2026-12-18 蓝色主题改版与 Dashboard 实验室均已同步重建并推送 deployment；详见 `docs/Dashboard实验室落地说明.md`。
 
 ### 本地打开与部署
 
@@ -181,14 +181,15 @@ python -m http.server 4174 --bind 127.0.0.1 --directory website
 
 ### 站点验证
 
-- 桌面 1440×900：Hero、六区块、FAQ、Footer 截图无控制台错误；`document.documentElement.scrollHeight ≈ 5891`（内容完整）。
+- 桌面 1440×1000：Hero、六区块、FAQ、Footer 与 Dashboard 实验室截图无控制台错误；页面滚动高度约 8519px（包含新增区块）。
 - 从 Hero CTA 进入 `#/app` 后 `.home-screen` 渲染；切换师傅端进入 `.tech-home-screen`；点「返回官网」hash 清空、官网恢复。
-- 站点专项 E2E：`tests/site.e2e.mjs` 在 4174 静态服务上 **5/5 步通过，0 个浏览器 console/pageerror**：
+- 站点专项 E2E：`tests/site.e2e.mjs` 在 4174 静态服务上 **6/6 步通过，0 个浏览器 console/pageerror**：
   1. 桌面官网内容完整（6 能力卡、2 角色卡、6 交互卡、4 下载卡、5 FAQ），锚点区块存在、无横向溢出；
   2. 下载区 4 个平台产物链接 HTTP 200、文件大小合理；iOS/HarmonyOS 未完成构建状态如实标注、Android 实际构建状态已标注；
   3. 从官网 CTA 进入工作台，完整走通车端 AI 预诊 → 预约滚轮（今天 18:30）→ 下单 → 超预估 ¥60 确认 → 维修 → 验收支付 → 评价 → 质保；返回官网 hash 清空；
   4. 以师傅身份直达 `.tech-home-screen`；全新页面打开 `#/app` 默认进入车主端工作台，六项交互亮点索引含 6 条；
-  5. 手机 390×844：官网单栏、无横向溢出、顶部 CTA 进入工作台，工作台顶栏/角色切换不超视口。
+  5. **Dashboard 实验室**：两个新视频链接与标题/作者、6 种排版预览、多组件数据联动（今日→本周：128→794 单、96.4%→96.2%、首柱 32→212）、跨区域同步（深圳→成都：794→533 单、94.9%、首柱 160、队列/师傅更新）、状态切换（接单中→忙碌中→休息中→接单中）、悬浮导航（总览/订单/收入内容与 active 同步）；
+  6. 手机 390×844：官网单栏、无横向溢出、顶部 CTA 进入工作台，工作台顶栏/角色切换不超视口。
 - `tests/offline-check.mjs`：根目录 `秒到修-可交互原型.html` 与 `website/downloads/miaodaoxiu-web-standalone-v1.1.0.html` 均在 Chrome `file://` 下渲染首页，**外部网络请求 0，page error 0**。
 
 ## 7. 验证矩阵
@@ -198,7 +199,7 @@ python -m http.server 4174 --bind 127.0.0.1 --directory website
 | Web 核心主流程 E2E（14 步） | 通过 | 多端改动完成后最终回归：14/14 passed，0 browser errors；见 `tests/e2e.mjs` 与 `screenshots/` |
 | 六项交互（正常动效 + reduced-motion） | 通过 | 含 View Transition 动画、FeedbackButton 状态机、滚轮写入 ETA |
 | 独立站官网（桌面/手机）截图与锚点 | 通过 | 静态单文件、无 console errors |
-| 独立站 E2E（5 步） | 通过 | 官网、下载链接、站内完整车主流程、师傅直达与深链、手机视口；5/5 passed，0 browser errors |
+| 独立站 E2E（6 步） | 通过 | 官网、下载链接、站内完整车主流程、师傅直达与深链、Dashboard 实验室六个排版与四个交互、手机视口；6/6 passed，0 browser errors |
 | 离线单文件 file:// 校验 | 通过 | 根 HTML + 站点下载 HTML：外部网络请求 0，page error 0 |
 | 交付包静态校验（verify_delivery.py） | 通过 | 共享核心哈希、iOS/HarmonyOS/Android 配置、APK 内容、站点下载文件、zip 完整性全部 PASS |
 | iOS 工程静态校验 | 通过 | plist 可解析、bundle id/版本/方向/图标/离线资源存在；未编译（无 Xcode） |

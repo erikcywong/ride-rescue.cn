@@ -184,6 +184,65 @@ try {
     await deepLink.close()
   })
 
+  await step('Dashboard 实验室：两条新视频来源、6 种排版与 4 个高级交互联动', async () => {
+    await openLanding()
+    check((await page.locator('#dashboard-lab').count()) === 1, '缺少 Dashboard Lab 区块')
+    const sourceHrefs = await page.locator('.lab-source').evaluateAll((els) => els.map((el) => el.getAttribute('href')))
+    check(sourceHrefs.includes('https://weixin.qq.com/sph/AGqweMwnB3'), '缺少视频一：6 种 Dashboard 排版')
+    check(sourceHrefs.includes('https://weixin.qq.com/sph/ABcx0EQkK4'), '缺少视频二：4 种 Dashboard 交互动效')
+    const sourceText = await page.locator('.lab-sources').innerText()
+    check(sourceText.includes('叨叨AI是我') && sourceText.includes('6 种 Dashboard 排版') && sourceText.includes('4 种 Dashboard 高级交互动效'), 'Dashboard 视频标题或作者署名缺失')
+    check((await page.locator('.layout-card').count()) === 6, 'Dashboard 排版展示应为 6 种')
+    check((await page.locator('.layout-card .lp').count()) === 6, '六种排版均应含真实预览')
+    check(
+      (await page.locator('.lab-region-tabs button.is-active').innerText()) === '深圳',
+      'Dashboard 默认片区应为深圳',
+    )
+    const board = page.locator('.lab-board')
+    await board.scrollIntoViewIfNeeded()
+    check((await page.locator('.lab-stat-hero strong').innerText()).replace(/\s/g, '').includes('128单'), 'Dashboard 默认订单数不正确')
+    check((await board.evaluate((el) => getComputedStyle(el).backgroundImage)).includes('15, 20, 25') || (await board.evaluate((el) => getComputedStyle(el).backgroundColor)) === 'rgb(15, 20, 25)', 'Dashboard 应使用墨黑主面板')
+
+    // 01 多组件数据联动：切换「本周」，KPI、完成率、图表与底部详情同时换数。
+    await page.locator('.lab-range-tabs button', { hasText: '本周' }).click()
+    await page.waitForTimeout(100)
+    check((await page.locator('.lab-stat-hero strong').innerText()).replace(/\s/g, '').includes('794单'), '时间范围联动未更新订单数')
+    check((await page.locator('.lab-stat').nth(1).locator('strong').innerText()).includes('96.2'), '时间范围联动未更新完成率')
+    check((await page.locator('.lab-bar-col > span').first().innerText()) === '212', '时间范围联动未更新图表数据')
+    check((await page.locator('.lab-board-summary').innerText()).includes('图表'), 'Dashboard 未提示多组件同步')
+
+    // 02 跨区域状态同步：切到成都，顶部、KPI、图表、队列、师傅和总数同时变化。
+    await page.locator('.lab-region-tabs button', { hasText: '成都' }).click()
+    await page.waitForTimeout(100)
+    const chengduBoard = await board.innerText()
+    check(chengduBoard.includes('成都 · 高新区') && chengduBoard.includes('仪表盘不亮') && chengduBoard.includes('周师傅'), '跨区域同步未更新片区、订单与师傅')
+    check(chengduBoard.includes('533') && chengduBoard.includes('94.9'), '跨区域同步未更新 KPI')
+    check((await page.locator('.lab-bar-col > span').first().innerText()) === '160', '跨区域同步未更新图表数据')
+
+    // 03 卡片状态切换：接单中 → 忙碌中 → 休息中 → 接单中。
+    check((await page.locator('.lab-status-main strong').innerText()) === '接单中', 'Dashboard 初始接单状态不正确')
+    await page.locator('.lab-status').click()
+    check((await page.locator('.lab-status-main strong').innerText()) === '忙碌中', '卡片状态未切到忙碌中')
+    check((await page.locator('.lab-status-hint').innerText()).includes('暂停派新单'), '卡片状态说明未同步')
+    await page.locator('.lab-status').click()
+    check((await page.locator('.lab-status-main strong').innerText()) === '休息中', '卡片状态未切到休息中')
+    await page.locator('.lab-status').click()
+    check((await page.locator('.lab-status-main strong').innerText()) === '接单中', '卡片状态未恢复接单中')
+
+    // 04 悬浮导航交互：底部 Dock 的滑块与内容视图切换。
+    await page.locator('.lab-dock button', { hasText: '订单' }).click()
+    check((await page.locator('.lab-focus h4').innerText()) === '订单视图', '悬浮导航未切到订单视图')
+    check((await page.locator('.lab-focus-list li').count()) === 3, '订单视图应显示三条订单')
+    await page.locator('.lab-dock button', { hasText: '收入' }).click()
+    check((await page.locator('.lab-focus h4').innerText()) === '收入视图', '悬浮导航未切到收入视图')
+    check((await page.locator('.lab-focus').innerText()).includes('技术服务费'), '收入视图缺少技术服务费口径')
+    await page.locator('.lab-dock button', { hasText: '总览' }).click()
+    check((await page.locator('.lab-focus h4').innerText()) === '总览视图', '悬浮导航未回到总览视图')
+    check((await page.locator('.lab-dock button.is-active').innerText()).includes('总览'), '悬浮导航 active 状态未同步')
+    check((await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)) <= 1, 'Dashboard Lab 导致桌面横向溢出')
+    await page.screenshot({ path: path.join(SHOTS, 'site-18-dashboard-lab.png') })
+  })
+
   await step('手机视口：官网单栏、无横向溢出，CTA 进入工作台', async () => {
     const mobileContext = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' })
     const mobile = await mobileContext.newPage()

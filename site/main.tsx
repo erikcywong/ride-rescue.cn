@@ -28,6 +28,7 @@ import App from '../src/App'
 import { buildQuote, formatMoney, formatWholeMoney, type Role } from '../src/data'
 import { BrandMark } from '../src/ui'
 import mobileHomeShot from '../screenshots/18-mobile-home.png'
+import { BlueprintLab } from './blueprint-lab'
 import './site.css'
 
 const SITE_FEATURES = [
@@ -164,6 +165,7 @@ function SiteHeader({ onEnter }: { onEnter: () => void }) {
           <a href="#features">产品能力</a>
           <a href="#roles">角色体验</a>
           <a href="#interactions">六项交互</a>
+          <a href="#dashboard-lab">Dashboard 实验室</a>
           <a href="#business">透明定价</a>
           <a href="#downloads">下载 App</a>
         </nav>
@@ -765,6 +767,7 @@ function SiteLanding({ onEnter }: { onEnter: (role?: Role) => void }) {
         <Features />
         <Roles onEnter={(role) => onEnter(role)} />
         <Interactions onEnter={() => onEnter('user')} />
+        <BlueprintLab />
         <BusinessModel />
         <Downloads onEnter={() => onEnter('user')} />
         <Faq />
