@@ -52,6 +52,12 @@ try {
     check((await page.locator('.feature-card').count()) === 6, '产品能力应为 6 张卡')
     check((await page.locator('.role-card').count()) === 2, '角色体验应为 2 张卡')
     check((await page.locator('.interaction-site-card').count()) === 6, '六项交互应为 6 张卡')
+    check(
+      (await page.locator('.site-video-source').getAttribute('href')) === 'https://weixin.qq.com/sph/AXpTxQX0rh',
+      '官网六项交互缺少视频来源链接',
+    )
+    check((await page.locator('.site-video-source').innerText()).includes('我叫-西瓜同学'), '官网缺少视频作者署名')
+    check((await page.locator('.hero-actions .site-button.primary').evaluate((el) => getComputedStyle(el).backgroundColor)) === 'rgb(29, 155, 240)', '官网主 CTA 应为电光蓝')
     check((await page.locator('.download-card').count()) === 4, '下载区应有 4 张平台卡')
     check((await page.locator('.faq-list details').count()) === 5, 'FAQ 应有 5 项')
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
@@ -170,6 +176,10 @@ try {
     await deepLink.locator('.web-guide-button').click()
     await deepLink.locator('.interaction-guide').waitFor()
     check((await deepLink.locator('.interaction-guide li').count()) === 6, '站内工作台交互亮点索引不完整')
+    check(
+      (await deepLink.locator('.interaction-guide .video-source-card').getAttribute('href')) === 'https://weixin.qq.com/sph/AXpTxQX0rh',
+      '站内工作台交互亮点缺少视频来源链接',
+    )
     await deepLink.screenshot({ path: path.join(SHOTS, 'site-15-webapp-guide.png') })
     await deepLink.close()
   })

@@ -109,12 +109,16 @@ def main() -> int:
         check("AndroidManifest.xml" in z.namelist(), "APK 内含 AndroidManifest")
         embedded = z.read("assets/public/index.html")
         check(hashlib.sha256(embedded).hexdigest() == core_hash, "APK 内 Web 核心与 dist 一致")
-    check((ROOT / "releases/miaodaoxiu-android-debug-v1.1.0.apk").stat().st_size == 6_314_540, "APK 文件大小与文档一致")
+    check((ROOT / "releases/miaodaoxiu-android-debug-v1.1.0.apk").stat().st_size == 6_203_776, "APK 文件大小与文档一致")
 
     # Website + downloads
     site = ROOT / "website/index.html"
     html = site.read_text(encoding="utf-8")
     check("<title>秒到修" in html and "完整工作台" in html, "独立站单文件含官网与工作台")
+    check("https://weixin.qq.com/sph/AXpTxQX0rh" in html and "我叫-西瓜同学" in html, "独立站六项交互含视频来源与作者署名")
+    check("--brand: #1d9bf0" in (ROOT / "src/styles.css").read_text(encoding="utf-8"), "共享核心主品牌色为 X 风电光蓝 #1d9bf0")
+    manifest = json.loads((ROOT / "public/manifest.webmanifest").read_text(encoding="utf-8"))
+    check(manifest["theme_color"] == "#0F1419" and manifest["background_color"] == "#F7F9FB", "PWA 主题色/背景色为蓝色主题冷白与墨黑")
     downloads = ROOT / "website/downloads"
     for name in [
         "miaodaoxiu-ios-xcode-v1.1.0.zip",

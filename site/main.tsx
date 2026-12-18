@@ -81,7 +81,7 @@ const SITE_INTERACTIONS = [
     icon: CheckCheck,
     title: '完成反馈按钮',
     where: '发布需求 · 确认报价 · 支付 · 评价 · 师傅作业',
-    desc: '点击后先加载，再变青柠底、勾子与扩散光环；成功态停留片刻才进入下一步。',
+    desc: '点击后先加载，再变浅蓝白底、电光蓝勾子与扩散光环；成功态停留片刻才进入下一步。',
     tone: 'lime',
   },
   {
@@ -418,6 +418,19 @@ function Interactions({ onEnter }: { onEnter: () => void }) {
             )
           })}
         </div>
+        <a
+          className="site-video-source"
+          href="https://weixin.qq.com/sph/AXpTxQX0rh"
+          target="_blank"
+          rel="noreferrer"
+        >
+          <span className="site-video-badge">视频号 · 灵感来源</span>
+          <span className="site-video-main">
+            <strong>《让AI做的App和小程序更精致的6个交互》</strong>
+            <small>@我叫-西瓜同学 · 以下六项按公开预览里的交互关键词，在秒到修中重做</small>
+          </span>
+          <span className="site-video-cta">查看原视频 ↗</span>
+        </a>
         <div className="interaction-site-foot">
           <span>
             <CheckCheck size={17} /> 已接入工作台 · 14/14 步自动化测试通过
@@ -604,7 +617,7 @@ function Downloads({ onEnter }: { onEnter: () => void }) {
       status: '调试 APK 已构建',
       tone: 'green',
       desc: 'Capacitor 9 + 本地离线 Web 核心，applicationId com.miaodaoxiu.app；minSdk 26（Android 8.0+），targetSdk 37。',
-      primary: { label: '下载调试 APK · 6.3 MB', href: './downloads/miaodaoxiu-android-debug-v1.1.0.apk', download: true },
+      primary: { label: '下载调试 APK · 6.2 MB', href: './downloads/miaodaoxiu-android-debug-v1.1.0.apk', download: true },
       note: 'Android Debug 签名，仅供测试安装；正式上架需配置发布签名与隐私/合规声明。',
     },
     {

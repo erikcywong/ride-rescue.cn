@@ -13,10 +13,11 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
 
-INK = (12, 81, 66, 255)
-LIME_TOP = (230, 253, 138)
-LIME_BOTTOM = (204, 240, 84)
-PAPER = (246, 244, 237)
+# X-inspired blue brand: electric blue tile + white bolt.
+INK = (255, 255, 255, 255)
+LIME_TOP = (77, 184, 255)
+LIME_BOTTOM = (29, 155, 240)
+PAPER = (247, 249, 251)
 
 
 def lerp(a: tuple[int, int, int], b: tuple[int, int, int], t: float) -> tuple[int, int, int]:
@@ -62,7 +63,7 @@ def make_icon(size: int = 1024) -> Image.Image:
     pts = bolt_points(hi, 1400)
     # soft shadow under the bolt
     shadow = Image.new("RGBA", (hi, hi), (0, 0, 0, 0))
-    ImageDraw.Draw(shadow).polygon([(x + 26, y + 40) for x, y in pts], fill=(7, 45, 35, 55))
+    ImageDraw.Draw(shadow).polygon([(x + 26, y + 40) for x, y in pts], fill=(9, 30, 53, 70))
     shadow = shadow.filter(ImageFilter.GaussianBlur(42))
     canvas.alpha_composite(shadow)
     canvas.alpha_composite(overlay)
@@ -92,17 +93,17 @@ def draw_centered(draw: ImageDraw.ImageDraw, text: str, font: ImageFont.FreeType
 
 
 def make_splash(size: int = 2732) -> Image.Image:
-    canvas = gradient_rgb(size, (249, 247, 241), (238, 234, 221), diagonal=False).convert("RGBA")
+    canvas = gradient_rgb(size, (248, 250, 252), (235, 242, 249), diagonal=False).convert("RGBA")
 
     # Large, low-contrast brand shapes behind the central lock-up.
     deco = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     dd = ImageDraw.Draw(deco)
-    dd.ellipse((-520, -650, 1350, 1220), fill=(217, 248, 106, 72))
-    dd.ellipse((1860, 1940, 3160, 3240), fill=(12, 81, 66, 17))
+    dd.ellipse((-520, -650, 1350, 1220), fill=(29, 155, 240, 46))
+    dd.ellipse((1860, 1940, 3160, 3240), fill=(15, 20, 25, 16))
     for gx in range(160, size, 92):
         for gy in range(180, size, 92):
             if (gx < 980 and gy < 900) or (gx > 2050 and gy > 2040):
-                dd.ellipse((gx, gy, gx + 4, gy + 4), fill=(12, 81, 66, 24))
+                dd.ellipse((gx, gy, gx + 4, gy + 4), fill=(15, 20, 25, 22))
     canvas.alpha_composite(deco)
 
     icon = make_icon(1024)
@@ -112,7 +113,7 @@ def make_splash(size: int = 2732) -> Image.Image:
 
     shadow = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     sx, sy = (size - icon_size) // 2, 1018
-    ImageDraw.Draw(shadow).rounded_rectangle((sx + 8, sy + 38, sx + icon_size + 8, sy + icon_size + 38), radius=132, fill=(12, 81, 66, 62))
+    ImageDraw.Draw(shadow).rounded_rectangle((sx + 8, sy + 38, sx + icon_size + 8, sy + icon_size + 38), radius=132, fill=(9, 30, 53, 72))
     shadow = shadow.filter(ImageFilter.GaussianBlur(40))
     canvas.alpha_composite(shadow)
     canvas.paste(icon_small, (sx, sy), mask)
@@ -121,12 +122,12 @@ def make_splash(size: int = 2732) -> Image.Image:
     font_brand = ImageFont.truetype(r"C:\Windows\Fonts\msyhbd.ttc", 208)
     font_tag = ImageFont.truetype(r"C:\Windows\Fonts\msyh.ttc", 76)
     font_small = ImageFont.truetype(r"C:\Windows\Fonts\msyh.ttc", 44)
-    draw_centered(draw, "秒到修", font_brand, 1588, (12, 81, 66, 255), size)
-    # lime underline swash under 先报价
-    draw.rounded_rectangle((1130, 1834, 1602, 1866), radius=16, fill=(217, 248, 106, 255))
-    draw_centered(draw, "先报价，再动手", font_tag, 1880, (48, 74, 62, 255), size)
-    draw_centered(draw, "两轮电动车急救维修平台", font_small, 2054, (110, 126, 116, 255), size)
-    draw_centered(draw, "AI 预诊  ·  附近认证师傅  ·  先确认再维修", font_small, 2140, (143, 157, 148, 255), size)
+    draw_centered(draw, "秒到修", font_brand, 1588, (15, 20, 25, 255), size)
+    # electric-blue underline swash under 先报价
+    draw.rounded_rectangle((1130, 1834, 1602, 1866), radius=16, fill=(29, 155, 240, 255))
+    draw_centered(draw, "先报价，再动手", font_tag, 1880, (47, 59, 68, 255), size)
+    draw_centered(draw, "两轮电动车急救维修平台", font_small, 2054, (83, 100, 113, 255), size)
+    draw_centered(draw, "AI 预诊  ·  附近认证师傅  ·  先确认再维修", font_small, 2140, (139, 152, 165, 255), size)
     return canvas.resize((size, size), Image.Resampling.LANCZOS).convert("RGB")
 
 
@@ -151,11 +152,11 @@ def main() -> None:
     # maskable icons need all content inside the central safe zone; ours is a full-bleed background with a centered bolt
     master.resize((512, 512), Image.Resampling.LANCZOS).convert("RGB").save(ASSETS / "pwa" / "icon-maskable-512.png", optimize=True)
 
-    # Android adaptive icon: lime background + transparent foreground with bolt inside the safe zone.
+    # Android adaptive icon: electric-blue background + transparent foreground with white bolt in the safe zone.
     android_bg = gradient_rgb(432, LIME_TOP, LIME_BOTTOM).convert("RGBA")
     bg_draw = ImageDraw.Draw(android_bg)
     bg_draw.ellipse((-90, -100, 260, 250), outline=(255, 255, 255, 38), width=2)
-    bg_draw.ellipse((250, 250, 500, 500), outline=(12, 81, 66, 22), width=2)
+    bg_draw.ellipse((250, 250, 500, 500), outline=(15, 20, 25, 28), width=2)
     android_bg.convert("RGB").save(ASSETS / "android" / "ic_launcher_background.png", optimize=True)
 
     fg = Image.new("RGBA", (432, 432), (0, 0, 0, 0))

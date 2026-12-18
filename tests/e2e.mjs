@@ -84,6 +84,15 @@ try {
     for (const title of ['完成反馈按钮', '勾选联动', '叠卡展开', '吸附卡加画线', '惯性滚轮', '圆形扩散转场']) {
       check(guideText.includes(title), `交互亮点索引缺少 ${title}`)
     }
+    check(
+      (await app.locator('.video-source-card').getAttribute('href')) === 'https://weixin.qq.com/sph/AXpTxQX0rh',
+      '交互亮点索引缺少视频来源链接',
+    )
+    check(guideText.includes('我叫-西瓜同学'), '交互亮点索引缺少视频作者署名')
+    check(
+      (await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--brand').trim().toLowerCase())) === '#1d9bf0',
+      '主品牌色应为 X 风电光蓝 #1d9bf0',
+    )
     await page.screenshot({ path: path.join(SHOTS, '21-interaction-guide.png') })
     await app.locator('.sheet-head .icon-button').click()
 

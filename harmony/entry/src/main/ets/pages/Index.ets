@@ -24,10 +24,10 @@ struct Index {
         .overviewModeAccess(false)
         .horizontalScrollBarAccess(false)
         .verticalScrollBarAccess(false)
-        .backgroundColor('#F6F4ED')
+        .backgroundColor('#F7F9FB')
     }
     .width('100%')
     .height('100%')
-    .backgroundColor('#F6F4ED')
+    .backgroundColor('#F7F9FB')
   }
 }

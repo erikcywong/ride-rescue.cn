@@ -64,7 +64,7 @@ def apply_android() -> None:
     # Adaptive icon background color
     bg_file = res / "values" / "ic_launcher_background.xml"
     bg_file.write_text(
-        '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#D9F86A</color>\n</resources>\n',
+        '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#1D9BF0</color>\n</resources>\n',
         encoding="utf-8",
     )
 

@@ -5,7 +5,7 @@
   "description": "两轮电动车急救维修平台。先诊断、再报价、确认后维修。",
   "lang": "zh-CN",
   "dir": "ltr",
-  "start_url": "./index.html",
+  "start_url": "./index.html#/app",
   "scope": "./",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],

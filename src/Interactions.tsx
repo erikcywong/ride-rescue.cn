@@ -299,6 +299,8 @@ export const INTERACTION_GUIDE: InteractionGuideItem[] = [
   },
 ]
 
+const VIDEO_SOURCE_URL = 'https://weixin.qq.com/sph/AXpTxQX0rh'
+
 export function InteractionsGuide({
   onClose,
 }: {
@@ -316,6 +318,16 @@ export function InteractionsGuide({
             <small>按下面的位置去试一试；它们都服务于报价透明、履约可信与下单效率，而不是装饰。</small>
           </p>
         </div>
+        <a className="video-source-card" href={VIDEO_SOURCE_URL} target="_blank" rel="noreferrer">
+          <span className="video-source-badge">视频号</span>
+          <span className="video-source-copy">
+            <strong>《让AI做的App和小程序更精致的6个交互》</strong>
+            <small>@我叫-西瓜同学 · 点击查看原视频；以下按公开预览里的 6 个交互关键词重做</small>
+          </span>
+          <span className="video-source-arrow" aria-hidden="true">
+            ↗
+          </span>
+        </a>
         <ol>
           {INTERACTION_GUIDE.map((item) => {
             const Icon = item.icon
@@ -334,7 +346,7 @@ export function InteractionsGuide({
           })}
         </ol>
         <p className="sheet-disclaimer">
-          交互灵感来自视频号公开预览《让AI做的App和小程序更精致的6个交互》（我叫-西瓜同学），仅借鉴交互思路，未使用视频画面或素材。
+          交互关键词参考视频号 @我叫-西瓜同学《让AI做的App和小程序更精致的6个交互》：完成反馈按钮、勾选联动、叠卡展开、吸附卡加画线、惯性滚轮、圆形扩散转场。公开预览只提供标题与关键词，未取得完整视频画面；本页仅借鉴交互思路，未使用视频画面或素材。
         </p>
         <button type="button" className="primary-button" onClick={onClose}>
           去试试这 6 个细节

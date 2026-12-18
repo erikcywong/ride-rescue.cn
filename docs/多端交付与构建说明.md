@@ -9,7 +9,7 @@
 |---|---|---|---|
 | **iOS** | `ios/App/App.xcodeproj`；`assets/ios/`；PWA 图标/清单 | Capacitor 9.2.0（SwiftUI + SPM / WKWebView），iOS 16+，包名 `com.miaodaoxiu.app`，iPhone 竖屏 | **Xcode 工程已生成、Web 核心/图标/启动图已写入、配置已静态校验；当前 Windows 没有 Xcode，尚未编译签名 ipa** |
 | **HarmonyOS NEXT** | `harmony/`；`harmony/entry/src/main/resources/rawfile/` | ArkTS Stage 模型 + EntryAbility + 内置 `Web`（ArkWeb）加载离线 rawfile；bundleName `com.miaodaoxiu.app`，versionName 1.1.0 | **DevEco 工程已生成、离线核心与图标已写入、配置已静态校验；当前环境没有 DevEco/Hvigor，尚未编译 hap** |
-| **Android** | `android/`；`releases/miaodaoxiu-android-debug-v1.1.0.apk` | Capacitor 9.2.0 + Gradle 9.8.2 / AGP 9.4.1；applicationId `com.miaodaoxiu.app`；versionCode 2 / versionName 1.1.0；minSdk 26 / targetSdk 37 | **已实际构建调试 APK（6,314,540 字节），v2 调试签名验证通过，包信息经 aapt2 校验** |
+| **Android** | `android/`；`releases/miaodaoxiu-android-debug-v1.1.0.apk` | Capacitor 9.2.0 + Gradle 9.8.2 / AGP 9.4.1；applicationId `com.miaodaoxiu.app`；versionCode 2 / versionName 1.1.0；minSdk 26 / targetSdk 37 | **已实际构建调试 APK（6,203,776 字节，2026-12-18 蓝色主题重建），v2 调试签名验证通过，包信息经 aapt2 校验** |
 | **独立站** | `website/index.html` + `website/icons/` + `website/downloads/`；源码 `site/` | React 19 + Vite 6 单文件；官网 + 完整在线工作台；hash `#/app`；响应式；PWA manifest | **已构建并通过桌面/手机浏览器验证；专项 E2E 5/5 通过，0 个浏览器错误** |
 | 共享 Web 核心 | `dist/index.html`、`秒到修-可交互原型.html` | React 19 + TypeScript + Vite 6 + `vite-plugin-singlefile` | **14/14 步 Playwright E2E 通过，0 个浏览器错误；离线 file:// 验证 0 外部请求** |
 
@@ -54,10 +54,10 @@ npm run assets:generate    # 需要带 Pillow、numpy 的 Python（以及 Window
 ### 已完成
 
 - 用 Capacitor CLI 9.2.0 生成官方 iOS 工程模板：`ios/App/App.xcodeproj`、`App.swift`、`AppDelegate.swift`、`SceneDelegate.swift`、`CapApp-SPM`、`Assets.xcassets`、`LaunchScreen.storyboard`。
-- `capacitor.config.json`：`appId = com.miaodaoxiu.app`、`appName = 秒到修`、`webDir = dist`、背景 `#f6f4ed`。
+- `capacitor.config.json`：`appId = com.miaodaoxiu.app`、`appName = 秒到修`、`webDir = dist`、背景 `#f7f9fb`（X 风电光蓝主题冷白）。
 - Xcode 工程设置：`IPHONEOS_DEPLOYMENT_TARGET = 16.0`、`PRODUCT_BUNDLE_IDENTIFIER = com.miaodaoxiu.app`、`MARKETING_VERSION = 1.1.0`、`CURRENT_PROJECT_VERSION = 2`、`TARGETED_DEVICE_FAMILY = 1`（iPhone）。
 - `Info.plist`：`CFBundleDisplayName = 秒到修`；仅竖屏；`UIRequiredDeviceCapabilities = arm64`；`ITSAppUsesNonExemptEncryption = false`（当前无自研/第三方加密）；无定位/麦克风/相机/相册权限声明（原型不调用真实硬件能力）。
-- AppIcon 图集已替换为 1024 秒到修青柠闪电标；Splash 图集的三张占位已替换为 2732 品牌启动图。
+- AppIcon 图集已替换为 1024 秒到修电光蓝底白色闪电标；Splash 图集的三张占位已替换为 2732 冷白品牌启动图。
 - `ios/App/App/public/` 已打入最新单文件 Web 核心与 PWA 资源（与 `dist/` 同哈希）。
 - 验证：`Info.plist` 用 Python `plistlib` 可解析；`project.pbxproj` 关键字段存在；Swift 源文件与 SPM `Package.swift` 匹配 Capacitor 9。
 
@@ -85,7 +85,7 @@ npm run assets:generate    # 需要带 Pillow、numpy 的 Python（以及 Window
 ### 已完成
 
 - 标准 Stage 工程结构：`AppScope/app.json5`、根与 `entry` 的 `build-profile.json5`、`hvigorfile.ts`、`hvigor/hvigor-config.json5`、`oh-package.json5`、`entry/src/main/module.json5`。
-- `EntryAbility.ets` 使用 `@kit.AbilityKit` / `@kit.ArkUI` 加载 `pages/Index`；`Index.ets` 使用 `@kit.ArkWeb` 的 `webview.WebviewController` + `Web({ src: $rawfile('index.html') })`，开启 `javaScriptAccess`、`domStorageAccess`、`fileAccess`、`imageAccess`，关闭缩放与在线图片，背景 `#F6F4ED`。
+- `EntryAbility.ets` 使用 `@kit.AbilityKit` / `@kit.ArkUI` 加载 `pages/Index`；`Index.ets` 使用 `@kit.ArkWeb` 的 `webview.WebviewController` + `Web({ src: $rawfile('index.html') })`，开启 `javaScriptAccess`、`domStorageAccess`、`fileAccess`、`imageAccess`，关闭缩放与在线图片，背景 `#F7F9FB`。
 - 资源：`AppScope` 与 `entry` 均有 `layered_image.json`、`background.png`、`foreground.png`、`app_icon.png`；`entry` 有 `startIcon.png`、字符串、启动窗口背景色、`main_pages.json`。
 - `rawfile/` 已随包打入最新 Web 核心、`manifest.webmanifest`、`icons/`、`splash-2732.png`，完全离线，不需要 INTERNET 权限。
 - 应用信息：bundleName `com.miaodaoxiu.app`、vendor `miaodaoxiu`、versionCode `1001000`、versionName `1.1.0`；targetSdkVersion `6.0.0(20)`、compatibleSdkVersion `5.0.4(16)`、runtimeOS `HarmonyOS`。
@@ -110,11 +110,11 @@ npm run assets:generate    # 需要带 Pillow、numpy 的 Python（以及 Window
 
 - Capacitor 9.2.0 官方 Android 模板：`android/app`、Gradle Wrapper 9.8.2、AGP 9.4.1、Kotlin 版本由模板管理。
 - 包信息（`aapt2 dump badging`）：`package: com.miaodaoxiu.app`、`versionCode=2`、`versionName=1.1.0`、`minSdkVersion=26`、`targetSdkVersion=37`、`compileSdkVersion=37`、`application-label: 秒到修`。
-- 主题：`AppTheme.NoActionBar` 关闭 ActionBar、暖纸色窗口背景；`AppTheme.NoActionBarLaunch` 使用 SplashScreen 背景 `#F6F4ED`、`@mipmap/ic_launcher` 与 `postSplashScreenTheme`；`MainActivity` 启用 EdgeToEdge；Web CSS 处理安全区。
-- 品牌资源：mipmap 五档密度 `ic_launcher.png`、`ic_launcher_round.png`、`ic_launcher_foreground.png` 已替换；全部方向/密度的 `splash.png` 已用新 Splash 按原尺寸生成；`ic_launcher_background` 颜色改为 `#D9F86A`。
+- 主题：`AppTheme.NoActionBar` 关闭 ActionBar、冷白窗口背景；`AppTheme.NoActionBarLaunch` 使用 SplashScreen 背景 `#F7F9FB`、`@mipmap/ic_launcher` 与 `postSplashScreenTheme`；`MainActivity` 启用 EdgeToEdge；Web CSS 处理安全区。
+- 品牌资源：mipmap 五档密度 `ic_launcher.png`、`ic_launcher_round.png`、`ic_launcher_foreground.png` 已替换；全部方向/密度的 `splash.png` 已用新 Splash 按原尺寸生成；`ic_launcher_background` 颜色改为 `#1D9BF0`（X 风电光蓝），theme-primary 同步 `#1D9BF0`、`colorPrimaryDark #0F1419`。
 - 资源版本：`build.gradle` versionCode 2 / versionName 1.1.0；`colors.xml` 定义 colorPrimary/brand 与 `splash_background`；包名 `com.miaodaoxiu.app`。
 - 实际构建命令（本机临时工具链）：Java 21.0.13.1（Microsoft OpenJDK）、Android SDK Platform 37.0 + Build-tools 37.0.0 + Platform-tools 37.0.4、Gradle 9.8.2，`gradlew.bat assembleDebug --no-daemon` 成功（62 tasks）。
-- 产物：`android/app/build/outputs/apk/debug/app-debug.apk`，已复制为 **`releases/miaodaoxiu-android-debug-v1.1.0.apk`**（6,314,540 字节，SHA-256 `75FD4DB43F15B8B70BF6CBD028E27B57B224EE8C14C31CD9B49D79CD22D0CADC`）。APK 内 `assets/public/index.html` 与 `dist/index.html` 的 SHA-256 均为 `69FE1C2823420E9D7CA9059762EC6CD4416B37CA0CA186DC28A12F3FE72334D8`。
+- 产物：`android/app/build/outputs/apk/debug/app-debug.apk`，已复制为 **`releases/miaodaoxiu-android-debug-v1.1.0.apk`**（6,203,776 字节，SHA-256 `23C7D5D2ED0C552126110072E29E1ADD346F39D95287C3ABEE46BD5208E1A931`；2026-12-18 用 X 风电光蓝图标与 Web 核心重建）。APK 内 `assets/public/index.html` 与 `dist/index.html` 的 SHA-256 均为 `d0154d31edfd7696d51a759fb406c04a91e4265be8b5714c00b1a6d5a57259e8`（513,391 字节）。
 - 签名校验：`apksigner verify --verbose --print-certs` 显示 `Verifies`，APK Signature Scheme v2：true，签名者 `CN=Android Debug`（调试签名，不可用于应用商店发布）。
 
 > 本机没有 Android 模拟器/真机，**没有做安装后的运行验证**；已做 aapt2 包信息检查、签名校验、APK 内容与 Web 资源哈希校验。
@@ -140,7 +140,7 @@ cd android
 ### 结构
 
 - 源码：`site/index.html`、`site/main.tsx`、`site/site.css`、`site/vite-env.d.ts`；构建配置 `vite.site.config.ts`。
-- 产物：`website/index.html`（单文件，约 742 KB，含 JS/CSS/内联截图）、`website/icons/`、`website/manifest.webmanifest`、`website/downloads/`、`CNAME`、`robots.txt`、`sitemap.xml`。
+- 产物：`website/index.html`（单文件，约 752 KB / 752,279 字节，含 JS/CSS/内联截图）、`website/icons/`、`website/manifest.webmanifest`、`website/downloads/`、`CNAME`、`robots.txt`、`sitemap.xml`。
 - 官网区块：Header/导航、Hero、6 个产品能力、车主/师傅角色卡、六项交互、商业/定价模型、四端下载、FAQ、Footer。
 - 完整工作台：点击任一「在线体验 / 进入完整工作台 / 以车主身份体验 / 以师傅身份体验」进入 `#/app`；`App` 使用 `variant="web"` 渲染——不显示原型手机框和展示侧栏，而是有工作台顶栏（返回官网、车主/师傅切换、六项交互亮点）、完整功能页与底部导航，宽屏内容自适应居中，≤900px 转为移动布局。
 - 工作台共享全部 App 功能：车主端 AI 预诊、手动选故障、下单/预约滚轮、订单追踪、确认报价、只检测、验收支付、评价、电子质保、订单列表、到店目录、个人中心、规则/隐私弹层；师傅端工作台、作业全流程、收入规则；六项交互全部可用。
@@ -164,7 +164,7 @@ cd android
   - `www.ride-rescue.cn` → CNAME `erikcywong.github.io`（Google DoH Status 0）。
   - `ride-rescue.cn` → A `185.199.108.153`、`185.199.109.153`、`185.199.110.153`、`185.199.111.153`（Google DoH Status 0）。
   - 该配置与此前 `riderbank.space` 的 www 主域名 + apex 四条 A 记录模式一致。
-- **HTTPS 已生效**：2026-12-18 查询 GitHub Pages API：`https_certificate.state = approved`，证书域名含 `www.ride-rescue.cn`、`ride-rescue.cn`，`expires_at = 2027-03-18`；`https_enforced = true`。实测 `https://www.ride-rescue.cn/` 返回 `200 OK`、长度 742283（与最新 `website/index.html` 一致），canonical 为新域名、页面不含旧域名；`https://ride-rescue.cn/` 301 → `https://www.ride-rescue.cn/`；`http://` 访问也 301 到 HTTPS www。`#/app` 深链可从正式域名进入完整工作台。
+- **HTTPS 已生效**：2026-12-18 查询 GitHub Pages API：`https_certificate.state = approved`，证书域名含 `www.ride-rescue.cn`、`ride-rescue.cn`，`expires_at = 2027-03-18`；`https_enforced = true`。正式域名可打开官网并进入 `#/app` 完整工作台；`https://ride-rescue.cn/` 301 → `https://www.ride-rescue.cn/`；`http://` 访问也 301 到 HTTPS www。2026-12-18 蓝色主题改版已同步重建并再次推送 deployment。
 
 ### 本地打开与部署
 
