@@ -153,6 +153,7 @@ screenshots/         实际浏览器截图
 - `秒到修-可交互原型.html`：可直接打开的完整原型（离线单文件，v1.1）
 - `releases/miaodaoxiu-android-debug-v1.1.0.apk`：已构建并验证签名的 Android 调试安装包（6.2 MB 左右，电光蓝图标与新主题；仅测试）
 - `website/index.html`：独立站（官网 + 在线进入完整工作台，hash `#/app`；含 Dashboard 实验室）
+- [项目未执行事项清单](docs/项目未执行事项清单.md)：上线前 P0/P1/P2 待办、需要拍板/提供资源的事项，以及每次交付后的提醒规则
 - [多端交付与构建说明](docs/多端交付与构建说明.md)：iOS / HarmonyOS / Android / 独立站的架构、步骤、验证与待办
 - [Dashboard 实验室落地说明](docs/Dashboard实验室落地说明.md)：两期新视频的公开来源、6 种 Dashboard 排版、4 个高级交互与测试
 - [六大交互落地说明](docs/六大交互落地说明.md)：视频来源、六项交互的设计/实现/体验位置与验证
